@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ResellOS — Side Panel</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        width: 100%;
+        background: #0b0b0d;
+        color: #f3f3f5;
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        overflow: hidden;
+      }
+      #app-frame {
+        width: 100%;
+        height: 100%;
+        border: none;
+        display: block;
+      }
+      #offline {
+        display: none;
+        padding: 24px;
+        text-align: center;
+      }
+      #offline.show {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+      }
+      .btn {
+        margin-top: 14px;
+        background: #10b981;
+        color: #041d15;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 18px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <iframe id="app-frame" src="http://localhost:3847/extension-panel"></iframe>
+    <div id="offline">
+      <h3 style="margin:0 0 8px;">ResellOS server offline</h3>
+      <p style="font-size:13px;color:#8e8e99;max-width:260px;line-height:1.5;">
+        Start your self-hosted ResellOS server (<code>npm start</code> or Docker) to sync the side panel.
+      </p>
+      <button class="btn" id="retry-btn">Reconnect</button>
+    </div>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

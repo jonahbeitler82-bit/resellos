@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+web/node_modules/
+
+# Build outputs
+web/dist/
+ios/build/
+*.xcuserdata/
+DerivedData/
+
+# Runtime database, uploads, and logs (never commit user data)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db

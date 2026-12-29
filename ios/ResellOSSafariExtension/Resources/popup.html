@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ResellOS</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 340px;
+        min-height: 410px;
+        background: #0b0b0d;
+        color: #f3f3f5;
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      }
+      .wrap {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .logo {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: #10b981;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 15px;
+        color: #041d15;
+      }
+      .title {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .sub {
+        font-size: 11px;
+        color: #8e8e99;
+      }
+      .pill {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 7px;
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        color: #34d399;
+      }
+      .pill.off {
+        background: rgba(248, 113, 113, 0.14);
+        border-color: rgba(248, 113, 113, 0.35);
+        color: #f87171;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .card {
+        background: #131316;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+      .card-label {
+        font-size: 11px;
+        color: #8e8e99;
+        font-weight: 500;
+      }
+      .card-val {
+        margin-top: 4px;
+        font-size: 17px;
+        font-weight: 700;
+        color: #f3f3f5;
+        font-variant-numeric: tabular-nums;
+      }
+      .card-sub {
+        margin-top: 2px;
+        font-size: 11px;
+        color: #71717a;
+      }
+      .btn {
+        width: 100%;
+        border-radius: 9px;
+        padding: 9px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: #131316;
+        color: #f3f3f5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: background-color 0.14s ease, border-color 0.14s ease;
+      }
+      .btn:hover {
+        border-color: rgba(255, 255, 255, 0.22);
+        background: #1a1a1f;
+      }
+      .btn-primary {
+        background: #10b981;
+        border-color: transparent;
+        color: #041d15;
+        justify-content: center;
+        gap: 8px;
+      }
+      .btn-primary:hover {
+        background: #34d399;
+        border-color: transparent;
+      }
+      .nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .status-msg {
+        font-size: 11.5px;
+        color: #8e8e99;
+        text-align: center;
+        min-height: 16px;
+        line-height: 1.4;
+      }
+      .status-msg.ok {
+        color: #34d399;
+      }
+      .status-msg.err {
+        color: #f87171;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="header">
+        <div class="brand">
+          <div class="logo">R</div>
+          <div>
+            <div class="title">ResellOS</div>
+            <div class="sub">Safari Extension · Self-Hosted</div>
+          </div>
+        </div>
+        <span class="pill" id="cloud-pill">Connecting…</span>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-label">Marketplace Balance</div>
+          <div class="card-val" id="val-balance">–</div>
+          <div class="card-sub" id="sub-escrow">pending: –</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Inventory</div>
+          <div class="card-val" id="val-stock">–</div>
+          <div class="card-sub" id="sub-profit">profit: –</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="btn-sync">Sync Marketplace Session</button>
+      <div class="status-msg" id="status-msg"></div>
+
+      <div class="nav-list">
+        <button class="btn" data-tab="dashboard"><span>Open Dashboard</span><span>→</span></button>
+        <button class="btn" data-tab="inventory"><span>Inventory</span><span>→</span></button>
+        <button class="btn" data-tab="listings"><span>Listings &amp; Photos</span><span>→</span></button>
+        <button class="btn" data-tab="shipments"><span>Shipments &amp; Tracking</span><span>→</span></button>
+        <button class="btn" data-tab="buy-advisor"><span>Buy Advisor</span><span>→</span></button>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
